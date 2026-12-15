@@ -363,6 +363,18 @@ function buildChips() {
   }
 }
 function bindEvents() {
+  // Navigazione interna senza ancora nell'URL: il link condiviso resta pulito.
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const target = document.querySelector(a.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
   $("oracle-form").addEventListener("submit", (e) => { e.preventDefault(); askNonna(); });
   $("oracle-again").addEventListener("click", askNonna);
   $("daily-copy").addEventListener("click", async () => {
