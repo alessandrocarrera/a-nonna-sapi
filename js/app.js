@@ -191,38 +191,60 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
   if (line) { ctx.fillText(line, x, yy); yy += lineHeight; }
   return yy;
 }
+function countLines(ctx, text, maxWidth) {
+  const words = text.split(" ");
+  let line = "", lines = 1;
+  for (const w of words) {
+    const test = line ? line + " " + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) { lines++; line = w; }
+    else line = test;
+  }
+  return lines;
+}
 function downloadDailyCard() {
   const p = state.daily;
   if (!p) return;
+  // Formato orizzontale compatto 1200x630, come le anteprime social.
+  const W = 1200, H = 630;
   const c = document.createElement("canvas");
-  c.width = 1080; c.height = 1350;
+  c.width = W; c.height = H;
   const ctx = c.getContext("2d");
-  ctx.fillStyle = "#14457a"; ctx.fillRect(0, 0, 1080, 1350);
-  // maiolica dots
+  ctx.fillStyle = "#14457a"; ctx.fillRect(0, 0, W, H);
+  // maiolica dots, una riga sopra e una sotto
   const colors = ["#f2b705", "#c4552d", "#fdf6e9"];
-  for (let row = 0; row < 2; row++) {
-    for (let i = 0; i < 18; i++) {
-      ctx.fillStyle = colors[(i + row) % 3];
-      ctx.beginPath(); ctx.arc(40 + i * 60, 46 + row * 52, 14, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(40 + i * 60, 1304 - row * 52, 14, 0, Math.PI * 2); ctx.fill();
-    }
+  for (let i = 0; i < 20; i++) {
+    ctx.fillStyle = colors[i % 3];
+    ctx.beginPath(); ctx.arc(30 + i * 60, 34, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(30 + i * 60, H - 34, 11, 0, Math.PI * 2); ctx.fill();
   }
   ctx.textAlign = "center";
+  // Dimensioni adattive in base alla lunghezza del proverbio
+  const proverbSize = p.text.length <= 55 ? 62 : p.text.length <= 105 ? 52 : 44;
+  const proverbLH = Math.round(proverbSize * 1.25);
+  ctx.font = "italic 600 " + proverbSize + "px Georgia, serif";
+  const proverbLines = countLines(ctx, "«" + p.text + "»", 1020);
+  ctx.font = "italic 33px Georgia, serif";
+  const translationLines = countLines(ctx, p.translation, 980);
+  ctx.font = "29px system-ui, sans-serif";
+  const meaningLines = countLines(ctx, p.meaning, 980);
+  const blockH = 34 + 26 + proverbLines * proverbLH + 18 + translationLines * 44 + 14 + meaningLines * 40;
+  let y = Math.max(96, (H - blockH) / 2 + 34);
   ctx.fillStyle = "#f2b705";
-  ctx.font = "700 34px system-ui, sans-serif";
-  ctx.fillText("A NONNA SAPI · PROVERBIO DEL GIORNO", 540, 210);
+  ctx.font = "700 27px system-ui, sans-serif";
+  ctx.fillText("A NONNA SAPI · PROVERBIO DEL GIORNO", W / 2, y);
+  y += 26;
   ctx.fillStyle = "#ffffff";
-  ctx.font = "italic 600 64px Georgia, serif";
-  let y = wrapText(ctx, "«" + p.text + "»", 540, 340, 880, 82);
+  ctx.font = "italic 600 " + proverbSize + "px Georgia, serif";
+  y = wrapText(ctx, "«" + p.text + "»", W / 2, y + proverbLH - 14, 1020, proverbLH);
   ctx.fillStyle = "#cfe0f0";
-  ctx.font = "italic 40px Georgia, serif";
-  y = wrapText(ctx, p.translation, 540, y + 36, 840, 54);
+  ctx.font = "italic 33px Georgia, serif";
+  y = wrapText(ctx, p.translation, W / 2, y + 18, 980, 44);
   ctx.fillStyle = "#fdf6e9";
-  ctx.font = "36px system-ui, sans-serif";
-  wrapText(ctx, p.meaning, 540, y + 44, 840, 50);
+  ctx.font = "29px system-ui, sans-serif";
+  wrapText(ctx, p.meaning, W / 2, y + 14, 980, 40);
   ctx.fillStyle = "#f2b705";
-  ctx.font = "700 32px system-ui, sans-serif";
-  ctx.fillText("alessandrocarrera.github.io/a-nonna-sapi", 540, 1180);
+  ctx.font = "700 25px system-ui, sans-serif";
+  ctx.fillText("alessandrocarrera.github.io/a-nonna-sapi", W / 2, H - 66);
   const a = document.createElement("a");
   a.download = "a-nonna-sapi-proverbio-del-giorno.png";
   a.href = c.toDataURL("image/png");
