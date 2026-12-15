@@ -22,8 +22,8 @@ Gratis, per tutti, senza account e senza tracciamento.
 - **Quiz della nonna** — completa il proverbio o indovina il significato, con punteggio,
   serie e record salvati nel browser.
 - **Archivio** — oltre 160 proverbi ricercabili per parola e tema.
-- **Versione pulita / Nonna vera** — di default niente volgarità; con un tocco, la nonna
-  parla come parlava davvero.
+- **Tutti i proverbi, senza censura** — anche quelli belli tosti: la nonna parla
+  come parlava davvero.
 
 ## Perché esiste
 

@@ -69,7 +69,6 @@ const VERDICTS = {
 
 const state = {
   proverbs: [],
-  spicy: localStorage.getItem("nonna-spicy") === "1",
   theme: null,
   oracleId: null,
   daily: null,
@@ -81,7 +80,7 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 const normalize = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const visible = () => state.proverbs.filter((p) => state.spicy || !p.spicy);
+const visible = () => state.proverbs;
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 function shuffle(arr) {
   const a = [...arr];
@@ -330,8 +329,7 @@ function renderArchive() {
     list = list.filter((p) =>
       normalize(p.text + " " + p.translation + " " + p.meaning + " " + p.tags.join(" ")).includes(q));
   }
-  $("archive-count").textContent = list.length + (list.length === 1 ? " proverbio trovato" : " proverbi trovati")
-    + (state.spicy ? " (nonna vera inclusa)" : " (versione pulita)");
+  $("archive-count").textContent = list.length + (list.length === 1 ? " proverbio trovato" : " proverbi trovati");
   const grid = $("archive-grid");
   grid.innerHTML = "";
   for (const p of list.slice(0, state.archiveShown)) {
@@ -352,17 +350,9 @@ function escapeHtml(s) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-/* ---------- modalità pulita / nonna vera ---------- */
+/* ---------- conteggio hero ---------- */
 function renderMode() {
-  $("mode-clean").setAttribute("aria-pressed", String(!state.spicy));
-  $("mode-true").setAttribute("aria-pressed", String(state.spicy));
-  $("hero-count").textContent = visible().length + " proverbi autentici pronti"
-    + (state.spicy ? ", nonna vera inclusa." : " in versione pulita. La nonna vera è a un tocco di distanza.");
-}
-function setSpicy(v) {
-  state.spicy = v;
-  localStorage.setItem("nonna-spicy", v ? "1" : "0");
-  renderMode(); renderDaily(); renderArchive(); newQuiz();
+  $("hero-count").textContent = visible().length + " proverbi autentici pronti, belli tosti inclusi.";
 }
 
 /* ---------- avvio ---------- */
@@ -389,8 +379,6 @@ function buildChips() {
   }
 }
 function bindEvents() {
-  $("mode-clean").addEventListener("click", () => setSpicy(false));
-  $("mode-true").addEventListener("click", () => setSpicy(true));
   $("oracle-form").addEventListener("submit", (e) => { e.preventDefault(); askNonna(); });
   $("oracle-again").addEventListener("click", askNonna);
   $("oracle-share").addEventListener("click", () => {
