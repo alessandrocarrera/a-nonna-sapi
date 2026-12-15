@@ -180,22 +180,6 @@ function renderDaily() {
   $("daily-meaning").textContent = p.meaning;
 }
 function dailyFeedback(msg) { $("daily-feedback").textContent = msg; }
-async function shareProverb(p, feedbackEl) {
-  const text = shareText(p);
-  const url = location.href.split("#")[0];
-  try {
-    if (navigator.share) { await navigator.share({ title: "A Nonna Sapi", text, url }); return; }
-    throw new Error("no-share");
-  } catch (e) {
-    if (e && e.name === "AbortError") return;
-    try {
-      await navigator.clipboard.writeText(text + "\n" + url);
-      if (feedbackEl) feedbackEl.textContent = "Testo copiato: incollalo dove vuoi.";
-    } catch {
-      if (feedbackEl) feedbackEl.textContent = text;
-    }
-  }
-}
 function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
   const words = text.split(" ");
   let line = "", yy = y;
@@ -381,11 +365,6 @@ function buildChips() {
 function bindEvents() {
   $("oracle-form").addEventListener("submit", (e) => { e.preventDefault(); askNonna(); });
   $("oracle-again").addEventListener("click", askNonna);
-  $("oracle-share").addEventListener("click", () => {
-    const p = state.proverbs.find((x) => x.id === $("oracle-card").dataset.proverbId);
-    if (p) shareProverb(p, null);
-  });
-  $("daily-share").addEventListener("click", () => state.daily && shareProverb(state.daily, $("daily-feedback")));
   $("daily-copy").addEventListener("click", async () => {
     if (!state.daily) return;
     try { await navigator.clipboard.writeText(shareText(state.daily)); dailyFeedback("Copiato. Incollalo dove vuoi."); }
