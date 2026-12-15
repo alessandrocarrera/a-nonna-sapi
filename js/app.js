@@ -371,7 +371,11 @@ function bindEvents() {
       if (!target) return;
       e.preventDefault();
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      if (a.getAttribute("href") === "#top") {
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      } else {
+        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      }
       history.replaceState(null, "", location.pathname + location.search);
     });
   });
