@@ -1,0 +1,71 @@
+name: Proponi un proverbio
+description: Conosci un proverbio siciliano che manca? Dillo alla nonna.
+title: "Proverbio: "
+labels: ["proverbio"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie! Regola d'oro: solo proverbi **autentici**, niente invenzioni.
+        Se è il detto di tua nonna o del tuo paese, è perfetto: dillo nella provenienza.
+  - type: input
+    id: testo
+    attributes:
+      label: Proverbio in siciliano
+      placeholder: "Es. Cu mangia fa muddichi."
+    validations:
+      required: true
+  - type: input
+    id: traduzione
+    attributes:
+      label: Traduzione in italiano
+      placeholder: "Es. Chi mangia fa briciole."
+    validations:
+      required: true
+  - type: textarea
+    id: significato
+    attributes:
+      label: Significato
+      description: Cosa vuol dire davvero? Quando si dice?
+      placeholder: "Es. Chi fa qualcosa lascia sempre qualche traccia o piccolo spreco."
+    validations:
+      required: true
+  - type: dropdown
+    id: tema
+    attributes:
+      label: Tema principale
+      options:
+        - Soldi
+        - Amore
+        - Famiglia
+        - Lavoro
+        - Amici
+        - Pazienza
+        - Furbizia
+        - Cibo
+        - Vita
+    validations:
+      required: true
+  - type: input
+    id: variante
+    attributes:
+      label: Paese o zona della variante (se la sai)
+      placeholder: "Es. Aci Catena, provincia di Catania"
+  - type: textarea
+    id: provenienza
+    attributes:
+      label: Provenienza
+      description: Da dove lo conosci? Raccolta scritta, tradizione familiare, detto del paese…
+      placeholder: "Es. Lo diceva mia nonna, di Zafferana Etnea."
+    validations:
+      required: true
+  - type: dropdown
+    id: spicy
+    attributes:
+      label: Contiene volgarità?
+      description: Se sì, comparirà solo in modalità "Nonna vera".
+      options:
+        - "No, versione pulita"
+        - "Sì, nonna vera"
+    validations:
+      required: true

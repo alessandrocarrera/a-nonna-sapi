@@ -1,0 +1,13 @@
+{
+  "name": "A Nonna Sapi — proverbi siciliani",
+  "short_name": "A Nonna Sapi",
+  "description": "La nonna sa. Tu chiedi, lei sentenzia: proverbi siciliani autentici, quiz e archivio.",
+  "lang": "it",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fdf6e9",
+  "theme_color": "#14457a",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

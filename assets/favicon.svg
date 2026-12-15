@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A Nonna Sapi">
+  <rect width="64" height="64" rx="14" fill="#14457a"/>
+  <circle cx="10" cy="10" r="3.4" fill="#f2b705"/>
+  <circle cx="54" cy="10" r="3.4" fill="#c4552d"/>
+  <circle cx="10" cy="54" r="3.4" fill="#c4552d"/>
+  <circle cx="54" cy="54" r="3.4" fill="#f2b705"/>
+  <!-- chignon -->
+  <circle cx="32" cy="15" r="7" fill="#fdf6e9"/>
+  <!-- viso -->
+  <circle cx="32" cy="33" r="15" fill="#f6d7b8"/>
+  <!-- capelli -->
+  <path d="M17 33a15 15 0 0 1 30 0l-4 1a11 11 0 0 0-22 0z" fill="#fdf6e9"/>
+  <!-- occhiali -->
+  <circle cx="26" cy="35" r="5" fill="none" stroke="#0d2f54" stroke-width="2.2"/>
+  <circle cx="38" cy="35" r="5" fill="none" stroke="#0d2f54" stroke-width="2.2"/>
+  <path d="M31 35h2" stroke="#0d2f54" stroke-width="2.2"/>
+  <circle cx="26" cy="35" r="1.6" fill="#0d2f54"/>
+  <circle cx="38" cy="35" r="1.6" fill="#0d2f54"/>
+  <!-- sorriso e guance -->
+  <path d="M27 43q5 4 10 0" fill="none" stroke="#c4552d" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="21.5" cy="41" r="2.6" fill="#e89a7d" opacity=".8"/>
+  <circle cx="42.5" cy="41" r="2.6" fill="#e89a7d" opacity=".8"/>
+  <!-- scialle -->
+  <path d="M14 64q4-13 18-13t18 13z" fill="#c4552d"/>
+  <path d="M24 64q8-8 16 0" fill="none" stroke="#f2b705" stroke-width="3"/>
+</svg>

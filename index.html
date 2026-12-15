@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Nonna Sapi — proverbi siciliani per ogni situazione</title>
+  <meta name="description" content="Tu chiedi, la nonna sentenzia: proverbi siciliani autentici con traduzione e significato, proverbio del giorno, quiz e archivio ricercabile. Gratis, per tutti.">
+  <meta name="theme-color" content="#14457a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A Nonna Sapi — la nonna sa, tu chiedi, lei sentenzia">
+  <meta property="og:description" content="Proverbi siciliani autentici per soldi, amore, famiglia, lavoro e vita: oracolo, proverbio del giorno, quiz e archivio.">
+  <meta property="og:url" content="https://alessandrocarrera.github.io/a-nonna-sapi/">
+  <meta property="og:image" content="https://alessandrocarrera.github.io/a-nonna-sapi/assets/social-preview.png">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Nonna Sapi — proverbi siciliani">
+  <meta name="twitter:description" content="Tu chiedi, la nonna sentenzia. Proverbi siciliani autentici, gratis per tutti.">
+  <meta name="twitter:image" content="https://alessandrocarrera.github.io/a-nonna-sapi/assets/social-preview.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="A Nonna Sapi, torna su">
+        <img src="assets/favicon.svg" alt="" width="40" height="40">
+        <span>A Nonna <strong>Sapi</strong></span>
+      </a>
+      <nav aria-label="Sezioni">
+        <a href="#chiedi">Chiedi</a>
+        <a href="#oggi">Oggi</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#archivio">Archivio</a>
+      </nav>
+      <div class="mode-toggle" role="group" aria-label="Modalità proverbi">
+        <button type="button" id="mode-clean" aria-pressed="true">Versione pulita</button>
+        <button type="button" id="mode-true" aria-pressed="false">Nonna vera</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Proverbi siciliani autentici · gratis, per tutti</p>
+        <h1>La nonna sa.<br>Tu chiedi, lei sentenzia.</h1>
+        <p class="hero-sub">Soldi, amore, famiglia, lavoro o una giornata storta: racconta il dilemma
+          e la nonna risponde con un proverbio vero, tradotto e spiegato senza giri di parole.</p>
+        <p class="hero-cta">
+          <a class="btn btn-primary" href="#chiedi">Chiedi alla nonna</a>
+          <a class="btn btn-ghost" href="#quiz">Fai il quiz</a>
+        </p>
+        <p class="hero-note" id="hero-count">Carico i proverbi…</p>
+      </div>
+      <div class="maiolica-strip" aria-hidden="true"></div>
+    </section>
+
+    <!-- ORACOLO -->
+    <section class="section" id="chiedi" aria-labelledby="chiedi-title">
+      <div class="wrap">
+        <h2 id="chiedi-title">Chiedi alla nonna</h2>
+        <p class="section-sub">Scegli la situazione, oppure scrivi il dilemma con parole tue.</p>
+
+        <div class="chips" id="theme-chips" role="group" aria-label="Scegli un tema"></div>
+
+        <form id="oracle-form" class="oracle-form">
+          <label for="dilemma">Il tuo dilemma <span class="optional">(facoltativo)</span></label>
+          <div class="oracle-row">
+            <input id="dilemma" name="dilemma" type="text" maxlength="140"
+              placeholder="Es. devo prestare soldi a un amico?" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Sentenza, nonna!</button>
+          </div>
+        </form>
+
+        <article class="proverb-card oracle-card" id="oracle-card" aria-live="polite">
+          <p class="card-kicker">La nonna dice</p>
+          <blockquote class="proverb-text" id="oracle-text">Premi “Sentenza, nonna!” e ascolta.</blockquote>
+          <p class="proverb-translation" id="oracle-translation"></p>
+          <p class="proverb-meaning" id="oracle-meaning"></p>
+          <p class="verdict" id="oracle-verdict"></p>
+          <div class="card-actions">
+            <button class="btn btn-secondary" type="button" id="oracle-again">Un'altra sentenza</button>
+            <button class="btn btn-ghost" type="button" id="oracle-share">Condividi</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROVERBIO DEL GIORNO -->
+    <section class="section section-alt" id="oggi" aria-labelledby="oggi-title">
+      <div class="wrap">
+        <h2 id="oggi-title">Proverbio del giorno</h2>
+        <p class="section-sub" id="daily-date"></p>
+        <article class="proverb-card daily-card">
+          <p class="card-kicker">Oggi la nonna consiglia</p>
+          <blockquote class="proverb-text" id="daily-text">…</blockquote>
+          <p class="proverb-translation" id="daily-translation"></p>
+          <p class="proverb-meaning" id="daily-meaning"></p>
+          <div class="card-actions">
+            <button class="btn btn-primary" type="button" id="daily-share">Condividi</button>
+            <button class="btn btn-secondary" type="button" id="daily-copy">Copia testo</button>
+            <button class="btn btn-ghost" type="button" id="daily-download">Scarica card PNG</button>
+          </div>
+          <p class="feedback" id="daily-feedback" role="status"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-title">
+      <div class="wrap">
+        <h2 id="quiz-title">Quiz della nonna</h2>
+        <p class="section-sub">Completa il proverbio o indovina il significato. La nonna tiene il punteggio.</p>
+
+        <div class="quiz-modes" role="group" aria-label="Modalità quiz">
+          <button type="button" class="btn btn-secondary" id="quiz-mode-complete" aria-pressed="true">Completa il proverbio</button>
+          <button type="button" class="btn btn-secondary" id="quiz-mode-meaning" aria-pressed="false">Indovina il significato</button>
+        </div>
+
+        <div class="scoreboard" aria-label="Punteggio">
+          <span>Punti <strong id="score-points">0</strong></span>
+          <span>Serie <strong id="score-streak">0</strong></span>
+          <span>Record serie <strong id="score-best">0</strong></span>
+          <span>Precisione <strong id="score-accuracy">—</strong></span>
+        </div>
+
+        <article class="proverb-card quiz-card">
+          <p class="card-kicker" id="quiz-kicker">Completa il proverbio</p>
+          <blockquote class="proverb-text" id="quiz-question">…</blockquote>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="feedback" id="quiz-feedback" role="status"></p>
+          <div class="card-actions">
+            <button class="btn btn-primary" type="button" id="quiz-next" hidden>Prossima domanda</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ARCHIVIO -->
+    <section class="section section-alt" id="archivio" aria-labelledby="archivio-title">
+      <div class="wrap">
+        <h2 id="archivio-title">Archivio dei proverbi</h2>
+        <p class="section-sub">Cerca per parola o filtra per tema. Con “Nonna vera” compaiono anche quelli belli tosti.</p>
+
+        <form class="archive-tools" id="archive-form">
+          <div>
+            <label for="archive-search">Cerca</label>
+            <input id="archive-search" type="search" placeholder="Es. mare, soldi, formica…" autocomplete="off">
+          </div>
+          <div>
+            <label for="archive-theme">Tema</label>
+            <select id="archive-theme">
+              <option value="">Tutti i temi</option>
+            </select>
+          </div>
+        </form>
+        <p class="archive-count" id="archive-count" role="status"></p>
+        <div class="archive-grid" id="archive-grid"></div>
+        <p class="archive-more-wrap">
+          <button class="btn btn-secondary" type="button" id="archive-more" hidden>Mostra altri proverbi</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>A Nonna Sapi</strong> — un progetto gratuito e senza fini commerciali di
+        <a href="https://github.com/alessandrocarrera">Alessandro Carrera</a>.
+        Se ti ha fatto sorridere, condividilo o proponi un proverbio su
+        <a href="https://github.com/alessandrocarrera/a-nonna-sapi">GitHub</a>.</p>
+      <p>Proverbi e traduzioni dalla raccolta
+        <a href="https://it.wikiquote.org/wiki/Proverbi_siciliani">Wikiquote “Proverbi siciliani”</a>
+        (CC BY-SA); significati e sentenze scritti per questo progetto.
+        Alcuni proverbi storici riflettono idee del loro tempo: la nonna li racconta, non li approva tutti.</p>
+      <p class="footer-small">Codice MIT · Dati CC BY-SA 4.0 · Nessun tracciamento, nessun account: punteggio e preferenze restano nel tuo browser.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "a-nonna-sapi",
+  "version": "1.0.0",
+  "description": "La nonna sa. Tu chiedi, lei sentenzia: proverbi siciliani autentici, oracolo, quiz e archivio. Sito statico per GitHub Pages.",
+  "homepage": "https://alessandrocarrera.github.io/a-nonna-sapi/",
+  "repository": { "type": "git", "url": "https://github.com/alessandrocarrera/a-nonna-sapi.git" },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node tests/validate.mjs && node --check js/app.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "keywords": ["sicilian", "proverbs", "sicily", "dialect", "italian-culture", "github-pages"]
+}
